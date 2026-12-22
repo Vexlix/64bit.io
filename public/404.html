@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Spencer Moore</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="post">
+<button type="button" class="mode" id="mode" aria-label="Switch to night mode" hidden>Night</button>
+<a class="back" href="/">← Spencer Moore</a>
+<p class="meta" style="margin:0 0 .4em">404</p>
+<h1>Go around.</h1>
+<p class="lede">There’s nothing to land on at this address. It may have moved, or the link may be&nbsp;mistyped.</p>
+<p><a href="/">Back to the home page</a></p>
+<footer>
+  <span><a href="/">Home</a></span>
+  <span>Error 404</span>
+</footer>
+</main>
+<script src="/site.js"></script>
+<script>
+{
+  const f=document.querySelector('footer');
+  if(f&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const W=f.clientWidth,p=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    p.setAttribute('viewBox','0 0 48 16');p.setAttribute('aria-hidden','true');
+    p.innerHTML='<path fill="currentColor" d="M4 8H38C43 8 46 10 46 11C46 12 43 13 38 13H8L4 11ZM4 8L2 2H6L11 8ZM18 11H26L22 15H19ZM3 9H9L8 10H3Z"/>';
+    p.style.cssText='position:absolute;left:0;bottom:1px;width:42px;height:14px;color:var(--ink);transform-origin:70% 80%';
+    const box=document.createElement('div'),vw=document.documentElement.clientWidth,fl=f.getBoundingClientRect().left;
+    box.style.cssText=`position:absolute;left:${-fl}px;bottom:100%;width:${vw}px;height:360px;overflow:hidden;pointer-events:none`;
+    box.appendChild(p);f.style.position='relative';f.appendChild(box);
+    // one smooth curve: shallow approach, lowest just above the runway, then a climb-out
+    const P=[[-50,-38],[W*.42,-2],[W*.6,-2],[W+50,-56]];
+    const bz=t=>{const m=1-t;return[0,1].map(i=>m*m*m*P[0][i]+3*m*m*t*P[1][i]+3*m*t*t*P[2][i]+t*t*t*P[3][i])};
+    const N=400,pts=[],len=[0];for(let i=0;i<=N;i++){pts.push(bz(i/N));if(i)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]))}
+    const L=len[N],T=4600;
+    const at=s=>{let lo=0,hi=N;while(hi-lo>1){const mid=(lo+hi)>>1;len[mid]<s?lo=mid:hi=mid}const f=(s-len[lo])/((len[hi]-len[lo])||1),a=pts[lo],b=pts[hi];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI]};
+    // speed: steady on approach, then building after the low point (go-around power)
+    let il=0;for(let i=1;i<=N;i++)if(pts[i][1]>pts[il][1])il=i;
+    const sl=len[il],v=(L+.4*sl)/(1.4*T),tl=sl/v,ac=.8*v/(T-tl);
+    const sAt=t=>t<tl?v*t:sl+v*(t-tl)+.5*ac*(t-tl)*(t-tl);
+    let t0=null,sa=null;
+    const step=now=>{
+      if(t0===null)t0=now;const t=Math.min(T,now-t0),u=t/T;
+      const [x,y,raw]=at(Math.min(L,sAt(t)));const g=t<tl?0:Math.min(1,(t-tl)/600),eg=g*(2-g);const want=raw-4-6*eg;sa=sa===null?want:sa+(want-sa)*.18;
+      p.style.transform=`translate(${x+fl}px,${y}px) rotate(${sa}deg)`;p.style.opacity=u<.09?u/.09:u>.86?Math.max(0,(1-u)/.14):1;
+      if(u<1)requestAnimationFrame(step);else{box.remove();window.__flying=false}
+    };
+    p.style.opacity=0;window.__flying=true;
+    const go=()=>setTimeout(()=>{p.style.opacity=1;requestAnimationFrame(step)},500);
+    const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{threshold:1});io.observe(f);
+  }
+}
+</script>
+</body>
+</html>

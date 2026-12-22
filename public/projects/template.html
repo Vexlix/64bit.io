@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style reference · Spencer Moore</title>
+<meta name="robots" content="noindex">
+<!-- When copying: delete the noindex line above and fill these in. -->
+<meta name="description" content="Short page description.">
+<meta property="og:title" content="Page title · Spencer Moore">
+<meta property="og:description" content="Short page description.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://64bit.io/projects/slug">
+<link rel="canonical" href="https://64bit.io/projects/slug">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="post">
+<button type="button" class="mode" id="mode" aria-label="Switch to night mode" hidden>Night</button>
+<a class="back" href="/">← Spencer Moore</a>
+
+<h1>Style reference</h1>
+<p class="meta">Not linked from the site · every element a write-up can use</p>
+
+<p class="lede">The opening paragraph uses <code>class="lede"</code>. One or two sentences that tell the whole story.</p>
+
+<h2>Text</h2>
+<p>Body text is a plain <code>&lt;p&gt;</code>. Inline you can use <em>italics</em>, <a href="#">links</a>, <code>inline code</code>, keys like <kbd>Ctrl</kbd> + <kbd>C</kbd>, an abbreviation such as <abbr title="Very High Frequency Data Link Mode 2">VDL2</abbr>, and a <mark>highlight</mark> for the one thing that matters.<sup><a href="#fn1" id="r1">1</a></sup></p>
+<h3>A subheading</h3>
+<p>Use <code>&lt;h3&gt;</code> to break a long section into parts.</p>
+
+<h2>Lists</h2>
+<ul>
+  <li>An unordered list for loose items.</li>
+  <li>Keep each item short.</li>
+</ul>
+<ol>
+  <li>A numbered list for steps.</li>
+  <li>Install the software.</li>
+  <li>Check the output.</li>
+</ol>
+
+<h2>Quotes and notes</h2>
+<blockquote>
+  <p>A quote, from a manual, a spec or a person.</p>
+  <cite>Source</cite>
+</blockquote>
+<p class="note"><b>Note.</b> An aside the reader can skip: a caveat, a tip, or a safety point. Use <code>class="note"</code>.</p>
+
+<h2>Tables</h2>
+<div class="table"><table>
+  <thead><tr><th>Receiver</th><th>Signal</th><th class="n">Frequency</th></tr></thead>
+  <tbody>
+    <tr><td>Example A</td><td>Sample</td><td class="n">100.000 MHz</td></tr>
+    <tr><td>Example B</td><td>Sample</td><td class="n">200.000 MHz</td></tr>
+  </tbody>
+</table></div>
+<p>Wrap tables in <code>&lt;div class="table"&gt;</code> so wide ones scroll on phones. Give number columns <code>class="n"</code> to right-align them.</p>
+
+<h2>Code</h2>
+<pre><code>timestamp, pin1, pin2, pin3
+sample, 0.00, 0.00, 0.00</code></pre>
+
+<h2>Images</h2>
+<figure>
+  <div class="ph">One image</div>
+  <figcaption>A caption under every figure.</figcaption>
+</figure>
+<figure class="pair">
+  <div class="ph">Left</div>
+  <div class="ph">Right</div>
+</figure>
+<figure class="wide">
+  <div class="ph">A wide image, a little wider than the text on large screens</div>
+</figure>
+<p>Swap each <code>&lt;div class="ph"&gt;</code> for <code>&lt;img src="…" alt="…"&gt;</code>.</p>
+
+<h2>Log entries</h2>
+<section class="entry">
+  <time datetime="2026-12-15">15 December 2026</time>
+  <h3>A dated entry</h3>
+  <p>For a running build log, like the ACARS receiver. Newest entry first.</p>
+</section>
+<section class="entry">
+  <time datetime="2026-12-01">1 December 2026</time>
+  <h3>An earlier entry</h3>
+  <p>Each one is a <code>&lt;section class="entry"&gt;</code> with a date and a short heading.</p>
+</section>
+
+<hr>
+<p>A short centered rule, <code>&lt;hr&gt;</code>, marks a change of subject.</p>
+
+<div class="footnotes"><ol><li id="fn1">A footnote. Link to it with a small superscript number. <a href="#r1">↩</a></li></ol></div>
+
+<footer>
+  <span><a href="/">Home</a></span>
+  <span>Reference</span>
+</footer>
+</main>
+<script src="/site.js"></script>
+</body>
+</html>

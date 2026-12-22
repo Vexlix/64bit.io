@@ -1,0 +1,2 @@
+# Files in public/ that should not be deployed
+projects/template.html

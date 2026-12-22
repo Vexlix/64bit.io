@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aircraft datalink receiver · Spencer Moore</title>
+<meta name="description" content="A small home receiving station built from a mini-PC, SDRs, and headless Debian with Airframes XNG to decode ACARS, VDL2, and HFDL aircraft datalink messages.">
+<meta property="og:title" content="Aircraft datalink receiver · Spencer Moore">
+<meta property="og:description" content="A small home receiving station built from a mini-PC, SDRs, and headless Debian with Airframes XNG to decode ACARS, VDL2, and HFDL aircraft datalink messages.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://64bit.io/projects/datalink-station">
+<link rel="canonical" href="https://64bit.io/projects/datalink-station">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="post">
+<button type="button" class="mode" id="mode" aria-label="Switch to night mode" hidden>Night</button>
+<a class="back" href="/">← Spencer Moore</a>
+
+<h1>Aircraft datalink receiver</h1>
+<p class="meta">December 2026 · In progress</p>
+
+<p class="lede">A small receiving station built from a mini-PC, <abbr title="Software-Defined Radio">SDR</abbr>s, and open-source decoders to pick up aircraft datalink messages at home and feed them to <a href="https://airframes.io">airframes.io</a>.</p>
+
+<h2>Why build it</h2>
+<p>I install <abbr title="Aircraft Communications Addressing and Reporting System">ACARS</abbr>, <abbr title="Controller-Pilot Data Link Communications">CPDLC</abbr>, and <abbr title="Future Air Navigation System 1/A">FANS 1/A</abbr> systems at work, but I never really get to see them in action since I don’t fly the aircraft. I wanted to put together a receiver out of curiosity to see what I can pick up from home, and it ties in nicely with my Computer Science&nbsp;degree.</p>
+<p>The station is set up to listen on three datalink systems: ACARS and <abbr title="VHF Data Link Mode 2">VDL2</abbr> on VHF (line of sight), and <abbr title="High Frequency Data Link">HFDL</abbr> on HF for longer-range traffic. Satellite feeds like Inmarsat and Iridium remain options I can add later if I want&nbsp;to.</p>
+<p class="note"><b>Note.</b> Alongside this build, I also run a separate ADS-B feeder on a Raspberry Pi 5 feeding the major flight-tracking&nbsp;sites.</p>
+
+<h2>Hardware</h2>
+<div class="table"><table>
+  <thead><tr><th>Part</th><th>Role</th></tr></thead>
+  <tbody>
+    <tr><td>HP EliteDesk 800 G4 Mini</td><td>Host machine running the decoders</td></tr>
+    <tr><td>Airspy Mini</td><td>ACARS (VHF)</td></tr>
+    <tr><td>RTL-SDR Blog V4</td><td>VDL2 (VHF)</td></tr>
+    <tr><td>RTL-SDR dipole antenna kit</td><td>Shared VHF antenna for ACARS and VDL2</td></tr>
+    <tr><td>2-way splitter</td><td>Splits the VHF antenna between the ACARS and VDL2 receivers</td></tr>
+    <tr><td>Airspy HF+ Discovery</td><td>HFDL (HF)</td></tr>
+    <tr><td>YouLoop magnetic loop antenna</td><td>HF antenna for HFDL</td></tr>
+  </tbody>
+</table></div>
+
+<h2>Software</h2>
+<p>The EliteDesk will run headless Debian with <a href="https://docs.airframes.io/docs/xng/">Airframes XNG</a>, which is meant to bundle the decoding and feeding tools into one package. If anything gives me trouble, the standalone open-source decoders remain a&nbsp;fallback.</p>
+
+<h2>Status</h2>
+<p>All the parts are in hand—I’m just waiting on the time to put everything together and get Debian and XNG&nbsp;configured.</p>
+
+<footer>
+  <span><a href="/">Home</a><a href="https://github.com/Vexlix">GitHub</a><a href="https://www.linkedin.com/in/spenceremoore/">LinkedIn</a></span>
+  <span>Aircraft datalink receiver</span>
+</footer>
+</main>
+<script src="/site.js"></script>
+</body>
+</html>

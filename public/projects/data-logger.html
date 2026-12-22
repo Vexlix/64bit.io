@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB serial data logger · Spencer Moore</title>
+<meta name="description" content="Reviving a 1999 Sigma Tek 1U643-001 PCB serial data logger in a 32-bit Windows 10 VM and building a single-file browser viewer for its CSV logs.">
+<meta property="og:title" content="PCB serial data logger · Spencer Moore">
+<meta property="og:description" content="Reviving a 1999 Sigma Tek 1U643-001 PCB serial data logger in a 32-bit Windows 10 VM and building a single-file browser viewer for its CSV logs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://64bit.io/projects/data-logger">
+<link rel="canonical" href="https://64bit.io/projects/data-logger">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main class="post">
+<button type="button" class="mode" id="mode" aria-label="Switch to night mode" hidden>Night</button>
+<a class="back" href="/">← Spencer Moore</a>
+
+<h1>PCB serial data logger</h1>
+<p class="meta">December 2026 · Project</p>
+
+<p class="lede">How I got a 1999 Sigma Tek data logger running again in a 32-bit Windows virtual machine and built a single-file browser viewer to plot its raw CSV&nbsp;logs.</p>
+
+<h2>The logger</h2>
+<p>The unit is a <a href="https://www.sigmatek.com/pages/prod_description/PD_DIAG-data_logger.html">Sigma Tek 1U643-001</a> Breakout Box and Data Logger, which supports four styles of PCBs. It records pin voltages for as long as you let it run, monitoring all inputs and outputs on a board at once instead of hooking up one or more&nbsp;multimeters.</p>
+<p>That makes it useful for chasing intermittent faults. You can leave it recording, save the log, and check whether the fault occurred, when it happened, and what the pins actually&nbsp;did.</p>
+
+<figure>
+  <img src="/images/data-logger/logger.jpg" alt="Sigma Tek 1U643-001 Breakout Box and Data Logger in its carrying case with a PCB installed">
+  <figcaption>The Sigma Tek 1U643-001 Breakout Box and Data Logger in its case with a PCB installed (photo: Sigma Tek).</figcaption>
+</figure>
+
+<h2>Getting it running</h2>
+<p>The logger’s installer is a 16-bit program, so it won’t run on a modern 64-bit copy of Windows. To get around that, I set up a 32-bit Windows 10 image in VMware Workstation Pro and enabled <abbr title="NT Virtual DOS Machine">NTVDM</abbr>. The VM runs on a Panasonic CF-31 Toughbook, which still has a physical serial port, so there’s no need for any USB-to-serial&nbsp;adapters.</p>
+
+<h2>The logs</h2>
+<p>Each recording saves as a headerless CSV file at roughly ten samples per second. Every row starts with an <code>HH:MM:SS</code> timestamp followed by 39 voltage readings (pins 1 through 37, plus two extra&nbsp;columns).</p>
+<pre><code>12:57:08,28.2,27.9,.2,.5,.5,.1,.5,.5,.5,.5,.1,.1,11.6,.5,16.6,.2,.5,27.5,.3,28.2,28.1,.2,.5,.5,16.5,.5,.1,16.6,.2,16.4,.2,.1,.1,.1,.1,.2,11.6,.2,.1
+12:57:08,28.2,28.1,.2,.5,.5,.1,.5,.5,.5,.5,.2,.1,11.6,.5,16.5,.2,.5,27.7,.3,28.1,28.2,.2,.5,.5,16.5,.5,.2,16.5,.2,16.4,.2,.1,.2,.1,.2,.2,11.6,.1,.2
+12:57:08,28.1,28.1,.2,.5,.5,.2,.5,.5,.5,.5,.2,.1,11.6,.5,16.6,.2,.5,27.7,.3,28.1,28.0,.2,.5,.5,16.4,.5,.2,16.5,.2,16.5,.2,.1,.1,.1,.2,.2,11.6,.2,.1
+12:57:08,28.2,28.0,.2,.5,.5,.2,.5,.5,.5,.5,.1,.1,11.6,.5,16.5,.2,.5,27.6,.3,28.2,28.2,.2,.5,.5,16.5,.5,.1,16.5,.2,16.4,.2,.1,.1,.1,.2,.2,11.6,.2,.1</code></pre>
+<p>A run of an hour or more produces tens of thousands of rows, which isn’t practical to scan through by hand when you’re looking for a brief state&nbsp;change.</p>
+
+<h2>The viewer</h2>
+<p>I wrote a viewer as a single HTML file that opens in any browser with nothing to install. Loading a CSV flags which channels were active and shows each pin’s voltage range, then plots the traces stacked or overlaid. From there you can zoom and pan, jump between signal edges, drop A/B markers to measure elapsed time (ΔT), and save a PNG of the&nbsp;view.</p>
+
+<figure class="wide">
+  <img src="/images/data-logger/viewer.png" alt="Screenshot of the PCB log viewer displaying stacked voltage traces across active pins from a 1 hour 18 minute recording">
+  <figcaption>A 1 hour 18 minute recording (46,506 samples across 39 channels) loaded in the viewer with active pins stacked.</figcaption>
+</figure>
+
+<p class="next"><span>Code</span><a href="https://github.com/Vexlix/1U643-001-Log-Viewer">The viewer on GitHub</a></p>
+
+<footer>
+  <span><a href="/">Home</a><a href="https://github.com/Vexlix">GitHub</a><a href="https://www.linkedin.com/in/spenceremoore/">LinkedIn</a></span>
+  <span>PCB serial data logger</span>
+</footer>
+</main>
+<script src="/site.js"></script>
+</body>
+</html>
