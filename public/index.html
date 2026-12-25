@@ -9,6 +9,7 @@
 <meta property="og:description" content="Avionics technician and aircraft mechanic studying computer science, working towards avionics design, software, and certification.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://64bit.io/">
+<meta property="og:site_name" content="Spencer Moore">
 <link rel="canonical" href="https://64bit.io/">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
@@ -20,15 +21,27 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Spencer Moore",
-  "url": "https://64bit.io/",
-  "email": "mailto:spencer@64bit.io",
-  "jobTitle": "Avionics Technician",
-  "description": "Avionics technician and aircraft mechanic studying computer science, interested in avionics design, software, and certification.",
-  "address": {"@type": "PostalAddress", "addressRegion": "NC", "addressCountry": "US"},
-  "knowsAbout": ["Avionics", "Aircraft maintenance", "Embedded software", "Software testing", "DO-178C", "Amateur radio", "ADS-B", "ACARS"],
-  "sameAs": ["https://github.com/Vexlix", "https://www.linkedin.com/in/spenceremoore/"]
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Spencer Moore",
+      "alternateName": ["64bit.io"],
+      "url": "https://64bit.io/",
+      "author": {"@id": "https://64bit.io/#person"}
+    },
+    {
+      "@type": "Person",
+      "@id": "https://64bit.io/#person",
+      "name": "Spencer Moore",
+      "url": "https://64bit.io/",
+      "email": "mailto:spencer@64bit.io",
+      "jobTitle": "Avionics Technician",
+      "description": "Avionics technician and aircraft mechanic studying computer science, interested in avionics design, software, and certification.",
+      "address": {"@type": "PostalAddress", "addressRegion": "NC", "addressCountry": "US"},
+      "knowsAbout": ["Avionics", "Aircraft maintenance", "Embedded software", "Software testing", "DO-178C", "Amateur radio", "ADS-B", "ACARS"],
+      "sameAs": ["https://github.com/Vexlix", "https://www.linkedin.com/in/spenceremoore/"]
+    }
+  ]
 }
 </script>
 <script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
